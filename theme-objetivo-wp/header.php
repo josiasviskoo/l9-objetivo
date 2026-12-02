@@ -29,7 +29,7 @@ $area_restrita_url = objetivo_opt( 'header', 'area_restrita_url' );
 				<a href="<?php echo esc_url( $financeiro_url ); ?>" class="btn-area-restrita btn-financeiro"><?php esc_html_e( 'Financeiro', 'objetivo' ); ?></a>
 			<?php endif; ?>
 			<?php if ( $area_restrita_url ) : ?>
-				<a href="<?php echo esc_url( $area_restrita_url ); ?>" class="btn-area-restrita"><?php esc_html_e( 'Área Restrita', 'objetivo' ); ?></a>
+				<a href="<?php echo esc_url( $area_restrita_url ); ?>" class="btn-area-restrita"><?php esc_html_e( 'Área do Aluno', 'objetivo' ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ajustes: Site Objetivo (tema v1.7.0)</title>
+<style>
+  :root{
+    --blue:#0b2a5b; --sky:#1e6fd9; --gold:#f2a900; --ink:#1d2433; --muted:#667085;
+    --line:#e4e7ec; --bg:#f6f7fb; --card:#fff; --green:#12805c; --amber:#b25e09; --red:#c0362c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header.top{background:var(--blue);color:#fff;padding:40px 24px 32px}
+  header.top .wrap{max-width:980px;margin:0 auto}
+  header.top h1{margin:0 0 6px;font-size:1.9rem}
+  header.top p{margin:0;opacity:.85}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .progress{margin-top:20px;background:rgba(255,255,255,.15);border-radius:99px;height:10px;overflow:hidden}
+  .progress div{height:100%;background:var(--gold);width:0;transition:width .3s}
+  .progress-label{font-size:.85rem;margin-top:6px;opacity:.85}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+  nav.toc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.85rem;color:var(--blue);text-decoration:none;font-weight:600}
+  nav.toc a:hover{border-color:var(--sky)}
+
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:24px 0 8px}
+  .box h2{margin:0 0 8px;font-size:1.1rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .t-ok{background:#e3f5ee;color:var(--green)}
+  .t-you{background:#fff4dc;color:var(--amber)}
+  .t-dep{background:#fde8e6;color:var(--red)}
+
+  section.phase{margin:44px 0}
+  section.phase > h2{font-size:1.45rem;margin:0 0 4px}
+  section.phase > p.sub{margin:0 0 18px;color:var(--muted)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  .card h3{margin:0 0 4px;font-size:1.15rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:.85rem;flex-shrink:0}
+  .card .why{color:var(--muted);margin:4px 0 12px;font-size:.95rem}
+  .card a{color:var(--sky)}
+  ul.tasks{list-style:none;padding:0;margin:8px 0}
+  ul.tasks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  ul.tasks li:last-child{border-bottom:0}
+  ul.tasks input{margin-top:5px;width:17px;height:17px;accent-color:var(--green);flex-shrink:0}
+  ul.tasks li.done label{text-decoration:line-through;color:var(--muted)}
+  ul.tasks label small{display:block;color:var(--muted);margin-top:2px}
+  details{margin-top:10px;background:var(--bg);border-radius:10px;padding:10px 14px;font-size:.9rem}
+  details summary{cursor:pointer;font-weight:600;color:var(--blue)}
+  code{background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:.85em;word-break:break-word}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.5}
+  .warn{background:#fff8e6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.93rem}
+  .danger{background:#fdecea;border-left:4px solid var(--red);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.93rem}
+  .tip{background:#e9f7f1;border-left:4px solid var(--green);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.93rem}
+  .path{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;font-size:.82rem;font-weight:600}
+
+  /* passos */
+  .steps{counter-reset:step}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px 16px 70px;margin-bottom:14px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--blue);font-weight:800;display:grid;place-items:center}
+  .step h3{margin:0 0 6px;font-size:1.08rem}
+  .step p{margin:6px 0}
+  .step ol, .step ul{margin:6px 0;padding-left:20px}
+  .step li{margin:4px 0}
+  .time{font-size:.78rem;color:var(--muted);font-weight:600}
+
+  /* status table */
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--bg)}
+
+  /* mini illustrations */
+  .illus{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+  .illus figure{margin:0;flex:1;min-width:220px}
+  .illus figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+  .menu-mock{background:var(--blue);border-radius:10px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .menu-mock span{font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:6px;color:#fff;background:var(--sky)}
+  .menu-mock span.gold{background:var(--gold);color:var(--blue)}
+  .menu-mock span.off{background:transparent;border:1px dashed rgba(255,255,255,.5);color:rgba(255,255,255,.45);text-decoration:line-through}
+  .split{position:relative;height:150px;border-radius:10px;overflow:hidden;color:#fff;font-weight:700}
+  .split .a{position:absolute;inset:0;background:linear-gradient(135deg,#f39c12,#d35400);clip-path:polygon(0 0,62% 0,46% 100%,0 100%);display:flex;align-items:center;padding-left:18px}
+  .split .b{position:absolute;inset:0;background:linear-gradient(135deg,#1a4fac,#0d2346);clip-path:polygon(62% 0,100% 0,100% 100%,46% 100%);display:flex;align-items:center;justify-content:flex-end;padding-right:18px;text-align:right}
+  .split small{display:block;font-weight:400;font-size:.7rem;opacity:.9}
+  .unit-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.8rem}
+  .unit-card b{display:block;margin-bottom:8px}
+  .btnrow{display:flex;gap:6px;justify-content:center}
+  .btnrow span{flex:1;text-align:center;padding:6px;border-radius:6px;font-size:.72rem;font-weight:700}
+  .btnrow span.solo{flex:0 0 60%}
+  .b-out{border:1px solid var(--sky);color:var(--sky)}
+  .b-pri{background:var(--gold);color:var(--blue)}
+  .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .groups div{border-radius:8px;padding:10px;font-size:.75rem;color:#fff}
+  .groups b{display:block;font-size:.85rem}
+  .g1{background:#e67e22}.g2{background:#1a4fac}.g3{background:#0d2346}
+  .alt{display:grid;gap:6px}
+  .alt .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .alt .img{background:repeating-linear-gradient(45deg,#d7e3f7,#d7e3f7 6px,#e8eefa 6px,#e8eefa 12px);border-radius:6px;height:44px;display:grid;place-items:center;font-size:.7rem;color:var(--sky)}
+  .alt .txt{background:#fff;border:1px solid var(--line);border-radius:6px;height:44px;padding:6px}
+  .alt .txt i{display:block;height:5px;background:#dfe3ea;border-radius:3px;margin:4px 0}
+  .alt .banner{grid-column:1/-1;height:26px}
+  .prompt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .prompt b{display:block;margin-bottom:4px;color:var(--blue)}
+  .prompt p{margin:0;font-size:.88rem;font-family:ui-monospace,Menlo,monospace;color:#334155}
+  .msg{white-space:pre-wrap;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:.92rem;line-height:1.6;max-height:520px;overflow:auto}
+  button.copy.copy-msg{float:none;margin-left:auto;font-size:.8rem;padding:4px 12px;background:var(--gold);border-color:var(--gold);color:var(--blue);font-weight:700}
+  .copy{float:right;font-size:.75rem;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;cursor:pointer}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;padding:30px 0 50px}
+  @media (max-width:700px){.groups{grid-template-columns:1fr}.step{padding-left:22px;padding-top:60px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Plano de ajustes: site do Objetivo</h1>
+    <p>Baseado no guia visual de 18/11/2026. O tema <b>v1.7.0</b> já contém tudo o que dava para fazer em código. Aqui você encontra o <b>passo a passo para subir a atualização</b>, o que conferir depois e o que ainda depende do cliente.</p>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="progress-label" id="barLabel">0% concluído</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <a href="#resumo">1. Resumo</a>
+    <a href="#atualizar">2. Como atualizar o site</a>
+    <a href="#conferir">3. Conferir depois</a>
+    <a href="#painel">4. Ajustes no painel</a>
+    <a href="#itens">5. Os 8 pedidos</a>
+    <a href="#perguntas">6. Mensagem para o cliente</a>
+    <a href="#voltar">7. Se der errado</a>
+  </nav>
+
+  <!-- ================= RESUMO ================= -->
+  <section class="phase" id="resumo">
+    <h2>1. Resumo: o que está pronto</h2>
+    <p class="sub">
+      <span class="tag t-ok">✅ Pronto no tema</span>
+      <span class="tag t-you">🟡 Você faz no painel</span>
+      <span class="tag t-dep">🔴 Depende do cliente</span>
+    </p>
+    <div class="card">
+      <table>
+        <tr><th>#</th><th>Pedido</th><th>Status</th></tr>
+        <tr><td>1</td><td>"Financeiro" e "Área do Aluno" · ocultar Exame de bolsas, Sobre e Shop</td><td><span class="tag t-ok">✅ Pronto</span></td></tr>
+        <tr><td>2</td><td>Página de escolha "Conheça o Objetivo" + 2 landing pages</td><td><span class="tag t-ok">✅ Pronto (textos provisórios)</span></td></tr>
+        <tr><td>2</td><td>Imagens de fundo geradas com IA</td><td><span class="tag t-you">🟡 Gerar e enviar</span></td></tr>
+        <tr><td>2</td><td>Instagram do Objetivo São Carlos (é o mesmo do rodapé)</td><td><span class="tag t-ok">✅ Automático</span></td></tr>
+        <tr><td>3</td><td>Unidades da home em 3 blocos</td><td><span class="tag t-ok">✅ Pronto</span></td></tr>
+        <tr><td>4</td><td>Cards de unidades só com "Agendar visita"</td><td><span class="tag t-ok">✅ Pronto</span></td></tr>
+        <tr><td>5</td><td>Páginas dos segmentos com mais imagens</td><td><span class="tag t-ok">✅ Bloco pronto</span> <span class="tag t-you">🟡 Inserir fotos</span></td></tr>
+        <tr><td>6 e 7</td><td>Revisão de textos pedagógicos e extracurriculares</td><td><span class="tag t-dep">🔴 Ariane + diretoras</span></td></tr>
+        <tr><td>8</td><td>Ocultar linha do tempo · avisos "Warning" no topo</td><td><span class="tag t-ok">✅ Pronto</span> <span class="tag t-you">🟡 wp-config (recomendado)</span></td></tr>
+      </table>
+      <div class="tip">📦 <b>Arquivos que você vai usar</b> (nesta mesma pasta <code>_ATUALIZAÇÃO_</code>):<br>
+        • <code>theme-objetivo-wp-v1.7.0.zip</code>: o tema novo, que você vai subir.<br>
+        • <code>theme-objetivo-wp-ANTERIOR-backup.zip</code>: o tema anterior, para voltar atrás se precisar.</div>
+    </div>
+  </section>
+
+  <!-- ================= COMO ATUALIZAR ================= -->
+  <section class="phase" id="atualizar">
+    <h2>2. Como atualizar o site, passo a passo</h2>
+    <p class="sub">Leva uns 15 minutos. Faça no site de desenvolvimento: <a href="https://desenvolvimento.l9propaganda.com.br/objetivo/wp-admin/" target="_blank">desenvolvimento.l9propaganda.com.br/objetivo/wp-admin</a></p>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Faça um backup <span class="time">· 5 min</span></h3>
+        <p>O tema novo cria 3 páginas e troca o link de um botão. Nada é apagado, mas é sempre bom ter como voltar.</p>
+        <ul class="tasks">
+          <li><input type="checkbox" id="u1a"><label for="u1a">Exportar o <b>banco de dados</b>: no painel da hospedagem (cPanel → phpMyAdmin → Exportar) ou com um plugin como UpdraftPlus.</label></li>
+          <li><input type="checkbox" id="u1b"><label for="u1b">Confirme que o arquivo <code>theme-objetivo-wp-ANTERIOR-backup.zip</code> está nesta pasta. É o seu "botão de desfazer" do tema.</label></li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>Confira o nome do tema atual <span class="time">· 1 min</span></h3>
+        <p>Vá em <span class="path">Aparência → Temas</span>. O tema ativo deve se chamar <b>"Objetivo São Carlos"</b>, versão 1.0.0.</p>
+        <div class="warn">⚠️ Isso importa porque o WordPress só oferece <b>"Substituir o atual"</b> se a pasta do tema no servidor tiver o mesmo nome do zip (<code>theme-objetivo-wp</code>). Se aparecer outra coisa, veja o passo 3.</div>
+      </div>
+
+      <div class="step">
+        <h3>Envie o tema novo <span class="time">· 2 min</span></h3>
+        <ol>
+          <li>Em <span class="path">Aparência → Temas</span>, clique em <b>Adicionar novo tema</b> (no topo) e depois em <b>Enviar tema</b>.</li>
+          <li>Escolha o arquivo <code>theme-objetivo-wp-v1.7.0.zip</code> e clique em <b>Instalar agora</b>.</li>
+          <li>O WordPress vai mostrar uma tabela comparando <i>"Atual: 1.0.0"</i> com <i>"Enviado: 1.7.0"</i>. Clique em <b>"Substituir o atual pelo enviado"</b>.</li>
+          <li>Aguarde a mensagem <i>"Tema atualizado com sucesso"</i>.</li>
+        </ol>
+        <div class="danger">🛑 Se <b>não</b> aparecer a opção "Substituir o atual" e o WordPress instalar como um tema novo, <b>não ative esse tema novo</b>. As configurações do Personalizar ficam presas ao tema antigo e se perderiam. Nesse caso, apague o tema recém-instalado e atualize por FTP ou pelo Gerenciador de Arquivos: substitua o conteúdo da pasta do tema atual em <code>wp-content/themes/</code> pelo conteúdo da pasta <code>theme-objetivo-wp</code> de dentro do zip.</div>
+        <ul class="tasks">
+          <li><input type="checkbox" id="u3a"><label for="u3a">Tema atualizado para a versão 1.7.0</label></li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>Abra o site uma vez <span class="time">· 1 min</span></h3>
+        <p>Com o painel aberto, entre no site (<a href="https://desenvolvimento.l9propaganda.com.br/objetivo/" target="_blank">página inicial</a>). Nesse primeiro acesso o tema faz sozinho, <b>uma única vez</b>:</p>
+        <ul>
+          <li>cria as páginas <b>Conheça o Objetivo</b>, <b>Objetivo Jr.</b> e <b>Objetivo São Carlos</b>;</li>
+          <li>liga o botão amarelo "Conheça o Objetivo" do topo à página de escolha.</li>
+        </ul>
+        <ul class="tasks">
+          <li><input type="checkbox" id="u4a"><label for="u4a">Em <span class="path">Páginas</span>, as 3 páginas novas aparecem publicadas</label></li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>Limpe os caches <span class="time">· 2 min</span></h3>
+        <ul class="tasks">
+          <li><input type="checkbox" id="u5a"><label for="u5a">Se houver plugin de cache (WP Rocket, LiteSpeed, W3 Total Cache…), clique em <b>Limpar cache</b>.</label></li>
+          <li><input type="checkbox" id="u5b"><label for="u5b"><span class="path">Elementor → Ferramentas → Regenerar arquivos e dados</span> (botão "Regenerar arquivos").</label></li>
+          <li><input type="checkbox" id="u5c"><label for="u5c">No navegador, recarregue com <b>Ctrl + Shift + R</b>, ou confira numa janela anônima.</label></li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>Esconda os avisos de erro também no servidor <span class="time">· 3 min · recomendado</span></h3>
+        <p>O tema já esconde os "Warning" do visitante. Para garantir em todos os casos, edite o arquivo <code>wp-config.php</code> (raiz do WordPress, pelo Gerenciador de Arquivos ou FTP). Procure as linhas de <code>WP_DEBUG</code> e deixe assim:</p>
+<pre>define( 'WP_DEBUG', true );          // pode deixar como estiver
+define( 'WP_DEBUG_DISPLAY', false ); // não mostra erros na tela
+define( 'WP_DEBUG_LOG', true );      // grava em wp-content/debug.log
+@ini_set( 'display_errors', 0 );</pre>
+        <ul class="tasks">
+          <li><input type="checkbox" id="u6a"><label for="u6a"><code>wp-config.php</code> ajustado</label></li>
+          <li><input type="checkbox" id="u6b"><label for="u6b">Em <span class="path">Plugins</span>, atualizar o <b>Elementor</b> (costuma resolver a causa do aviso)
+            <small>Se o aviso continuar no <code>wp-content/debug.log</code>, me mande as últimas linhas desse arquivo que eu investigo a causa.</small></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFERIR ================= -->
+  <section class="phase" id="conferir">
+    <h2>3. Conferir depois do upload</h2>
+    <p class="sub">Confira no computador <b>e</b> no celular. Se algo estiver diferente, anote e me avise.</p>
+    <div class="card">
+      <ul class="tasks">
+        <li><input type="checkbox" id="c1"><label for="c1"><b>Topo:</b> aparece "Financeiro" e "Área do Aluno", sem caixa alta.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><b>Menu:</b> não aparecem mais Exame de bolsas, Sobre e Shop (confira também o menu do celular).</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><b>"Conheça o Objetivo"</b> abre a tela dividida na diagonal (laranja e azul), e cada botão leva à landing page certa.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><b>Landing pages:</b> o botão "Agendar visita" abre o WhatsApp; o Instagram do Jr. abre <code>@objetivojrsaocarlos</code> e o do São Carlos abre o mesmo perfil do rodapé.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><b>Home:</b> as unidades aparecem em 3 blocos (Objetivo Jr., Colégio Objetivo, Curso Objetivo).</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6"><b>Home:</b> a linha do tempo "Nossa História" não aparece mais.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7"><b><a href="https://desenvolvimento.l9propaganda.com.br/objetivo/unidades/" target="_blank">/unidades/</a>:</b> os 6 cards só com "Agendar visita", centralizado, cada um levando ao WhatsApp certo.</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8"><b>Sem avisos "Warning"</b> no topo de nenhuma página (abra numa janela anônima, sem login).</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">As páginas que <b>já existiam</b> (segmentos, blog, proposta pedagógica…) continuam normais.</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PAINEL ================= -->
+  <section class="phase" id="painel">
+    <h2>4. Ajustes que você faz no painel (sem código)</h2>
+    <p class="sub">Tudo fica em <span class="path">Aparência → Personalizar → Conteúdo do site Objetivo</span>.</p>
+
+    <div class="card">
+      <h3>🖼️ Imagens e textos do "Conheça o Objetivo" <span class="tag t-you">🟡 Você faz</span></h3>
+      <p class="why">Seção <b>"Conheça o Objetivo (página de escolha e landing pages)"</b>. Enquanto não houver imagens, as páginas usam fundos coloridos (laranja e azul) e já funcionam.</p>
+      <ul class="tasks">
+        <li><input type="checkbox" id="p1"><label for="p1">Enviar a imagem <b>Objetivo Jr. (página de escolha)</b>: crianças</label></li>
+        <li><input type="checkbox" id="p2"><label for="p2">Enviar a imagem <b>Objetivo São Carlos (página de escolha)</b>: adolescentes/jovens</label></li>
+        <li><input type="checkbox" id="p3"><label for="p3">Enviar as imagens do <b>topo das duas landing pages</b> (opcional; precisam ser <b>diferentes</b> das imagens da página de escolha)</label></li>
+        <li><input type="checkbox" id="p4"><label for="p4">Conferir se o <b>Instagram do rodapé</b> está preenchido (<span class="path">Rodapé → "Objetivo - Instagram"</span>)
+          <small>O cliente confirmou: o Instagram do Objetivo São Carlos é o mesmo do rodapé. Deixe o campo "Objetivo São Carlos - Instagram" <b>em branco</b>: a landing page usa o do rodapé automaticamente.</small></label></li>
+        <li><input type="checkbox" id="p5"><label for="p5">Trocar os <b>textos provisórios</b> pelos aprovados (descrições, botões e textos de abertura)</label></li>
+      </ul>
+      <div class="warn">⚠️ Regra do cliente: as imagens geradas com IA <b>não podem ser usadas em nenhum outro lugar do site</b>.</div>
+
+      <details><summary>💡 Prompts prontos para gerar as imagens com IA</summary>
+        <p>Formato sugerido: <b>horizontal 16:9</b>, pelo menos <b>1920 × 1080 px</b>. Deixe espaço livre (fundo mais simples) do lado onde fica o texto: <b>esquerda</b> para o Jr. e <b>direita</b> para o São Carlos.</p>
+        <div class="prompt"><button class="copy">copiar</button><b>Objetivo Jr.: página de escolha</b>
+          <p>Fotografia realista de crianças brasileiras de 4 a 10 anos em uma escola moderna e acolhedora, sorrindo e aprendendo juntas em uma atividade lúdica em sala colorida, luz natural suave, tons quentes de laranja e amarelo, profundidade de campo rasa, espaço livre no lado esquerdo da imagem, sem texto, sem logotipos, formato 16:9</p></div>
+        <div class="prompt"><button class="copy">copiar</button><b>Objetivo São Carlos: página de escolha</b>
+          <p>Fotografia realista de adolescentes brasileiros de 12 a 17 anos estudando em grupo em uma escola moderna, concentrados e confiantes, ambiente de biblioteca ou laboratório, luz natural, tons de azul-marinho e azul, clima de preparação para o vestibular, espaço livre no lado direito da imagem, sem texto, sem logotipos, formato 16:9</p></div>
+        <div class="prompt"><button class="copy">copiar</button><b>Objetivo Jr.: topo da landing page</b>
+          <p>Fotografia realista de uma professora brasileira lendo um livro para um pequeno grupo de crianças sentadas em roda em uma sala de educação infantil iluminada, ambiente acolhedor, cores quentes, espaço livre no lado esquerdo, sem texto, sem logotipos, formato 16:9</p></div>
+        <div class="prompt"><button class="copy">copiar</button><b>Objetivo São Carlos: topo da landing page</b>
+          <p>Fotografia realista de um jovem estudante brasileiro do ensino médio sorrindo em um corredor de escola moderna, segurando cadernos, colegas desfocados ao fundo, tons de azul, sensação de conquista e futuro, espaço livre no lado esquerdo, sem texto, sem logotipos, formato 16:9</p></div>
+        <p>Evite uniformes e logos inventados pela IA. Se o cliente quiser o uniforme real, é melhor usar fotos reais.</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>⏸️ Como reativar o que foi escondido <span class="tag t-ok">Reversível</span></h3>
+      <table>
+        <tr><th>O que</th><th>Onde</th><th>Como</th></tr>
+        <tr><td>Exame de bolsas, Sobre, Shop no menu</td><td>Personalizar → Conteúdo do site Objetivo → <b>Cabeçalho</b></td><td>No campo "Itens do menu principal ocultos", apague o nome do item e publique. Para esconder outro item, escreva o nome dele exatamente como está no menu, separado por vírgula.</td></tr>
+        <tr><td>Linha do tempo na home</td><td>Personalizar → Conteúdo do site Objetivo → <b>Seção: Nossa História</b></td><td>Marque "Exibir a linha do tempo na página inicial".</td></tr>
+      </table>
+      <p style="font-size:.88rem;color:var(--muted)">Os itens continuam em Aparência → Menus e as páginas continuam publicadas. O tema só deixa de mostrá-los.</p>
+    </div>
+
+    <div class="card">
+      <h3>📸 Como colocar "texto + imagem lado a lado" nas páginas dos segmentos <span class="tag t-you">🟡 Quando houver fotos</span></h3>
+      <div class="illus">
+        <figure>
+          <div class="alt">
+            <div class="row"><div class="img">imagem</div><div class="txt"><i></i><i></i><i style="width:60%"></i></div></div>
+            <div class="row"><div class="txt"><i></i><i></i><i style="width:60%"></i></div><div class="img">imagem</div></div>
+            <div class="row"><div class="img banner">banner entre seções</div></div>
+          </div>
+          <figcaption>Layout preferido do Auber: alternar os lados</figcaption>
+        </figure>
+      </div>
+      <p><b>Jeito mais fácil:</b> no editor da página, adicione o bloco nativo <b>"Mídia e texto"</b>. No bloco seguinte, use o botão <i>"Mostrar mídia à direita"</i> para alternar os lados.</p>
+      <details><summary>Se a página for HTML colado (bloco "HTML personalizado")</summary>
+<pre>&lt;div class="obj-midia"&gt;
+  &lt;div class="obj-midia-img"&gt;&lt;img src="URL-DA-FOTO" alt="Descrição"&gt;&lt;/div&gt;
+  &lt;div class="obj-midia-texto"&gt;&lt;h3&gt;Título&lt;/h3&gt;&lt;p&gt;Texto…&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- imagem à direita: --&gt;
+&lt;div class="obj-midia obj-midia--invertido"&gt; … &lt;/div&gt;
+
+&lt;!-- banner entre seções: --&gt;
+&lt;div class="obj-banner"&gt;&lt;img src="URL-DA-FOTO" alt="Descrição"&gt;&lt;/div&gt;</pre>
+        <p>Para pegar a URL da foto: <span class="path">Mídia → Adicionar arquivo</span>, envie a foto e copie o campo "URL do arquivo".</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= ITENS ================= -->
+  <section class="phase" id="itens">
+    <h2>5. Os 8 pedidos do cliente: o que mudou</h2>
+    <p class="sub">Para você entender e explicar ao cliente o que foi feito em cada ponto do guia.</p>
+
+    <div class="card">
+      <h3><span class="num">1</span> Menu e identificação <span class="tag t-ok">✅ Pronto</span></h3>
+      <div class="illus">
+        <figure><div class="menu-mock"><span class="gold">Conheça o Objetivo</span><span>Financeiro</span><span>Área do Aluno</span></div><figcaption>Topo depois da atualização</figcaption></figure>
+        <figure><div class="menu-mock"><span class="off">Exame de bolsas</span><span class="off">Sobre</span><span>Blog</span><span class="off">Shop</span></div><figcaption>Itens escondidos (as páginas continuam existindo)</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span> "Conheça o Objetivo": página de escolha + 2 landing pages <span class="tag t-ok">✅ Pronto</span><span class="tag t-you">🟡 Imagens</span></h3>
+      <div class="illus">
+        <figure>
+          <div class="split">
+            <div class="a"><div>Objetivo Jr.<small>Infantil ao 5º ano</small><small>[ Conhecer → ]</small></div></div>
+            <div class="b"><div>Objetivo São Carlos<small>6º ano ao pré-vestibular</small><small>[ Conhecer → ]</small></div></div>
+          </div>
+          <figcaption>Primeira tela: cada lado leva à sua landing page</figcaption>
+        </figure>
+      </div>
+      <p><b>Cada landing page tem:</b> topo com "Agendar visita" e Instagram → etapas atendidas (com link para as páginas dos segmentos) → motivos para estudar no Objetivo → unidades daquela marca → faixa do Instagram.</p>
+      <p>Endereços: <code>/conheca-o-objetivo/</code> · <code>/objetivo-jr/</code> · <code>/objetivo-sao-carlos/</code></p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span> Unidades da home agrupadas <span class="tag t-ok">✅ Pronto</span></h3>
+      <div class="groups">
+        <div class="g1"><b>Objetivo Jr.</b>Infantil ao 5º ano<br>· Ed. Infantil Campos Salles<br>· Unid. I Campos Salles<br>· Unid. II Jesuíno de Arruda</div>
+        <div class="g2"><b>Colégio Objetivo</b>6º ano ao Ensino Médio<br>· Unidade Jesuíno<br>· Unid. São Joaquim (Terceirão)</div>
+        <div class="g3"><b>Curso Objetivo</b>Pré-vestibular<br>· Curso Extensivo São Carlos</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span> Botões dos cards de unidades <span class="tag t-ok">✅ Pronto</span></h3>
+      <div class="illus">
+        <figure><div class="unit-card"><b>Antes</b><div class="btnrow"><span class="b-out">Informações</span><span class="b-pri">Agendar visita</span></div></div><figcaption>Antes</figcaption></figure>
+        <figure><div class="unit-card"><b>Depois</b><div class="btnrow"><span class="b-pri solo">Agendar visita</span></div></div><figcaption>Agora, na página /unidades/ e na home</figcaption></figure>
+      </div>
+      <p style="font-size:.9rem;color:var(--muted)">Não é preciso colar o HTML da página de novo: o tema remove o botão automaticamente. O link do Google continua no endereço do rodapé.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">5</span> Páginas dos segmentos mais visuais <span class="tag t-ok">✅ Bloco pronto</span><span class="tag t-you">🟡 Fotos</span><span class="tag t-dep">🔴 Ariane</span></h3>
+      <p class="why">O visual "texto + imagem alternados" já está disponível (ver seção 4). Faltam as fotos e o texto "motivos para estudar no Objetivo" no "Saiba mais" de cada segmento, que vem da Ariane.</p>
+      <ul class="tasks">
+        <li><input type="checkbox" id="i5a"><label for="i5a">Inserir fotos nas páginas, principalmente nas de "Conheça o Sistema de Ensino Objetivo"</label></li>
+        <li><input type="checkbox" id="i5b"><label for="i5b">Incluir os "motivos para estudar" (texto da Ariane) no "Saiba mais" de cada segmento</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">6</span> Revisão do conteúdo pedagógico <span class="tag t-dep">🔴 Ariane + diretoras</span></h3>
+      <ul class="tasks">
+        <li><input type="checkbox" id="i6a"><label for="i6a">Enviar à Ariane: <a href="https://desenvolvimento.l9propaganda.com.br/objetivo/proposta-pedagogica/" target="_blank">proposta pedagógica</a>, <a href="https://desenvolvimento.l9propaganda.com.br/objetivo/programas-extracurriculares/" target="_blank">extracurriculares</a> e textos relacionados</label></li>
+        <li><input type="checkbox" id="i6b"><label for="i6b">Comparar com o <a href="https://objetivo.br/ensino/infantil.aspx" target="_blank">site da rede</a> (proposta educacional, material didático) e confirmar o que vale para São Carlos</label></li>
+        <li><input type="checkbox" id="i6c"><label for="i6c">Aprovação das diretoras → publicar</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">7</span> Programas extracurriculares <span class="tag t-dep">🔴 Ariane + diretoras</span></h3>
+      <ul class="tasks">
+        <li><input type="checkbox" id="i7a"><label for="i7a">Ariane revisa os textos dos cards e confere as atividades de cada segmento</label></li>
+        <li><input type="checkbox" id="i7b"><label for="i7b">Aprovação das diretoras → aplicar com mais imagens (mesmo visual do item 5)</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">8</span> Linha do tempo + avisos de erro <span class="tag t-ok">✅ Pronto</span></h3>
+      <p class="why">A linha do tempo saiu da home (reativável no Personalizar) e os avisos "Warning" não aparecem mais para o visitante. Para reforçar, veja o passo 6 da seção 2.</p>
+    </div>
+  </section>
+
+  <!-- ================= PERGUNTAS ================= -->
+  <section class="phase" id="perguntas">
+    <h2>6. Mensagem para o cliente (pronta para enviar)</h2>
+    <p class="sub">Texto completo, já explicando o que foi feito e o que precisamos. Clique em <b>Copiar</b>, cole no e-mail (ou no WhatsApp) e troque <b>[Seu nome]</b> pela sua assinatura.</p>
+
+    <div class="card">
+      <h3>✉️ Versão completa (e-mail) <button class="copy copy-msg" data-target="msg-email">Copiar mensagem</button></h3>
+      <div class="msg" id="msg-email">Assunto: Site do Objetivo: ajustes aplicados e alguns pontos para aprovação
+
+Olá, tudo bem?
+
+Aplicamos no site em desenvolvimento os ajustes do guia visual que vocês nos enviaram. Vocês já podem conferir aqui:
+https://desenvolvimento.l9propaganda.com.br/objetivo/
+
+━━━━━━━━━━━━━━━━━━━━
+O QUE JÁ FOI FEITO
+━━━━━━━━━━━━━━━━━━━━
+
+• Menu: o botão agora aparece como &quot;Financeiro&quot; (só com a inicial maiúscula), e &quot;Área restrita&quot; passou a se chamar &quot;Área do Aluno&quot;. Os itens Exame de bolsas, Sobre e Shop foram desativados temporariamente do menu. As páginas continuam salvas e podem voltar a qualquer momento.
+
+• Nova página &quot;Conheça o Objetivo&quot; (botão amarelo no topo do site): a primeira tela é dividida na diagonal entre Objetivo Jr. e Objetivo São Carlos, e cada lado leva à sua própria página:
+   – Página de escolha: https://desenvolvimento.l9propaganda.com.br/objetivo/conheca-o-objetivo/
+   – Objetivo Jr.: https://desenvolvimento.l9propaganda.com.br/objetivo/objetivo-jr/
+   – Objetivo São Carlos: https://desenvolvimento.l9propaganda.com.br/objetivo/objetivo-sao-carlos/
+  Cada página tem o botão &quot;Agendar visita&quot;, as etapas atendidas, os motivos para estudar no Objetivo, as unidades e o botão do Instagram. No Objetivo São Carlos usamos o mesmo Instagram do rodapé, como vocês confirmaram.
+
+• Página inicial: as unidades agora aparecem em três blocos, para o visitante identificar logo a etapa atendida:
+   – Objetivo Jr.: Educação Infantil ao 5º ano
+   – Colégio Objetivo: 6º ano ao Ensino Médio
+   – Curso Objetivo: Pré-vestibular
+
+• Cartões das unidades: ficou apenas o botão &quot;Agendar visita&quot;, centralizado, levando ao WhatsApp de cada unidade. Retiramos o botão &quot;Informações&quot; da página de Unidades e também da página inicial, para manter o mesmo padrão. O endereço de cada unidade no rodapé continua levando ao Google.
+
+• A linha do tempo &quot;Nossa História&quot; foi desativada temporariamente na página inicial.
+
+• Os avisos técnicos que apareciam no topo das páginas foram removidos.
+
+━━━━━━━━━━━━━━━━━━━━
+PARA SEGUIRMOS, PRECISAMOS DE VOCÊS
+━━━━━━━━━━━━━━━━━━━━
+
+1) APROVAÇÃO DOS TEXTOS DA PÁGINA &quot;CONHEÇA O OBJETIVO&quot;
+
+Para a página não ficar vazia, escrevemos textos provisórios. Pedimos que leiam e aprovem, ou nos enviem as alterações (podem responder nesta própria mensagem):
+
+▸ Objetivo Jr.: texto da página de escolha
+&quot;Da Educação Infantil ao 5º ano: um ambiente acolhedor, em que a criança aprende com alegria, ganha autonomia e constrói as bases para toda a vida escolar.&quot;
+Botão: &quot;Conhecer o Objetivo Jr.&quot;
+
+▸ Objetivo São Carlos: texto da página de escolha
+&quot;Do 6º ano ao pré-vestibular: ensino forte, acompanhamento de perto e a tradição de aprovações do Objetivo para preparar o aluno para o ENEM, os vestibulares e o futuro.&quot;
+Botão: &quot;Conhecer o Objetivo São Carlos&quot;
+
+▸ Página do Objetivo Jr.: texto de abertura
+&quot;No Objetivo Jr., cada fase da infância é respeitada. Unimos o material didático do Sistema de Ensino Objetivo a um acompanhamento próximo das famílias, para que a criança aprenda com segurança, curiosidade e prazer.&quot;
+
+▸ Página do Objetivo São Carlos: texto de abertura
+&quot;Do Ensino Fundamental II ao pré-vestibular, o aluno conta com o material e a metodologia do Sistema de Ensino Objetivo, professores dedicados e uma preparação consistente para o ENEM e os principais vestibulares do país.&quot;
+
+Se quiserem acrescentar algum diferencial específico de cada segmento (estrutura, projetos, resultados), é só nos enviar que incluímos.
+
+2) IMAGENS DE FUNDO DA PÁGINA &quot;CONHEÇA O OBJETIVO&quot;
+
+Conforme o guia, as imagens dos dois lados serão criadas com inteligência artificial: crianças no lado do Objetivo Jr. e adolescentes e jovens no lado do Objetivo São Carlos. Elas não serão usadas em nenhum outro lugar do site. Enquanto isso, a página usa fundos nas cores do Objetivo.
+
+Para produzirmos, precisamos saber:
+ a) Quem da escola vai aprovar as imagens antes da publicação?
+ b) Existe alguma restrição ou preferência? Por exemplo:
+    – evitar uniforme (a inteligência artificial não reproduz o uniforme real com fidelidade e pode criar um modelo diferente);
+    – não incluir o logotipo nas imagens;
+    – ambiente desejado (sala de aula, pátio, biblioteca, laboratório);
+    – qualquer outro cuidado que considerem importante.
+
+3) FOTOS REAIS PARA AS PÁGINAS DOS SEGMENTOS
+
+Para deixar as páginas de Educação Infantil, Fundamental I, Fundamental II, Ensino Médio e Pré-Vestibular mais humanas e agradáveis de ler, com texto e imagem lado a lado como o Auber prefere, precisamos de fotos reais da escola. Nossa sugestão:
+ • de 4 a 6 fotos por segmento: alunos em sala, atividades, laboratório, pátio, eventos, professores com alunos;
+ • fotos na horizontal e em boa resolução (o arquivo original do celular ou da câmera; prints ou fotos reenviadas pelo WhatsApp perdem qualidade);
+ • envio por uma pasta compartilhada (Google Drive ou similar), com uma subpasta para cada segmento.
+
+Importante: os alunos que aparecem nas fotos têm autorização de uso de imagem assinada pelos responsáveis? Só publicaremos fotos com essa autorização.
+
+4) REVISÃO DE CONTEÚDO COM A ARIANE
+
+O guia pede que a Ariane revise e, se possível, melhore os seguintes conteúdos:
+ • Proposta Pedagógica: https://desenvolvimento.l9propaganda.com.br/objetivo/proposta-pedagogica/
+ • Programas Extracurriculares: https://desenvolvimento.l9propaganda.com.br/objetivo/programas-extracurriculares/ (textos e atividades oferecidas em cada segmento);
+ • os &quot;motivos para estudar no Objetivo&quot; de cada segmento, que vão entrar no &quot;Saiba mais&quot; das páginas de Educação Infantil, Fundamental I e II, Ensino Médio e Pré-Vestibular.
+
+Também pedimos que ela compare as páginas com o site da rede Objetivo (por exemplo: https://objetivo.br/ensino/infantil.aspx), principalmente a proposta educacional e o material didático, e nos indique o que vale para a unidade de São Carlos e ainda falta no novo site.
+
+Qual o prazo que a Ariane consegue para nos enviar esse material? Pode ser em um documento (Word ou Google Docs) separado por página.
+
+5) APROVAÇÃO DAS DIRETORAS
+
+Depois da revisão da Ariane, os textos passam pela aprovação das diretoras antes de serem publicados. Para organizarmos o cronograma, pedimos que nos informem:
+ a) quem são as pessoas que aprovam os conteúdos;
+ b) o prazo médio para essa aprovação.
+
+━━━━━━━━━━━━━━━━━━━━
+
+Ficamos à disposição para qualquer dúvida. Assim que recebermos esses retornos, aplicamos tudo no site.
+
+Abraço,
+[Seu nome]
+L9 Propaganda</div>
+    </div>
+
+    <div class="card">
+      <h3>💬 Versão curta (WhatsApp) <button class="copy copy-msg" data-target="msg-whats">Copiar mensagem</button></h3>
+      <p class="why">Para mandar junto com o e-mail, como aviso rápido.</p>
+      <div class="msg" id="msg-whats">Olá! Tudo bem? 😊
+
+Os ajustes do guia visual já estão no site em desenvolvimento: https://desenvolvimento.l9propaganda.com.br/objetivo/
+
+✅ Menu atualizado (&quot;Financeiro&quot;, &quot;Área do Aluno&quot;; Exame de bolsas, Sobre e Shop desativados temporariamente)
+✅ Nova página &quot;Conheça o Objetivo&quot;, com Objetivo Jr. e Objetivo São Carlos: https://desenvolvimento.l9propaganda.com.br/objetivo/conheca-o-objetivo/
+✅ Unidades da página inicial em 3 blocos (Jr., Colégio e Curso)
+✅ Cartões das unidades só com &quot;Agendar visita&quot;
+✅ Linha do tempo desativada e avisos técnicos removidos
+
+Para seguirmos, precisamos de 5 retornos (mandei os detalhes por e-mail):
+1️⃣ Aprovar os textos da página &quot;Conheça o Objetivo&quot;
+2️⃣ Imagens com IA: quem aprova e se há alguma restrição (uniforme, logo…)
+3️⃣ Fotos reais da escola para as páginas dos segmentos (4 a 6 por segmento, com autorização de uso de imagem)
+4️⃣ Prazo da Ariane para revisar a proposta pedagógica, os extracurriculares e os &quot;motivos para estudar&quot;
+5️⃣ Quem são as diretoras que aprovam os textos e qual o prazo
+
+Obrigado! 🙌</div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Controle das respostas</h3>
+      <ul class="tasks">
+        <li><input type="checkbox" id="q0"><label for="q0">Mensagem enviada ao cliente</label></li>
+        <li><input type="checkbox" id="q2"><label for="q2"><b>1.</b> Textos da página "Conheça o Objetivo" aprovados <small>Depois, aplicar em Personalizar → Conheça o Objetivo.</small></label></li>
+        <li><input type="checkbox" id="q3"><label for="q3"><b>2.</b> Definido quem aprova as imagens com IA e quais as restrições</label></li>
+        <li><input type="checkbox" id="q4"><label for="q4"><b>3.</b> Fotos reais recebidas, com autorização de uso de imagem</label></li>
+        <li><input type="checkbox" id="q5"><label for="q5"><b>4.</b> Prazo da Ariane definido / material recebido</label></li>
+        <li><input type="checkbox" id="q6"><label for="q6"><b>5.</b> Aprovadoras e prazo das diretoras definidos</label></li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Já respondidos: Instagram do Objetivo São Carlos (é o mesmo do rodapé) · link da Área do Aluno (não muda).</p>
+    </div>
+  </section>
+
+  <!-- ================= VOLTAR ================= -->
+  <section class="phase" id="voltar">
+    <h2>7. Se algo der errado</h2>
+    <div class="card">
+      <ol>
+        <li>Repita o <b>passo 3</b> da seção 2 usando o arquivo <code>theme-objetivo-wp-ANTERIOR-backup.zip</code> (versão anterior do tema) e escolha "Substituir o atual".</li>
+        <li>O menu e a linha do tempo voltam ao que eram. As 3 páginas novas continuam existindo, mas não atrapalham. Se quiser, mova-as para a lixeira em <span class="path">Páginas</span>.</li>
+        <li>O botão "Conheça o Objetivo" continuará apontando para a página de escolha. Para mudar, vá em <span class="path">Personalizar → Conteúdo do site Objetivo → Contato → "Botão da barra superior (link)"</span>.</li>
+        <li>Em último caso, restaure o backup do banco do passo 1.</li>
+      </ol>
+      <div class="warn">O zip de backup é o tema do último commit do repositório (v1.6.0). Se alguém mudou arquivos do tema direto no servidor depois disso, essas mudanças não estão nele.</div>
+    </div>
+  </section>
+
+  <footer>
+    Baseado no <i>Guia visual de ajustes do site do Objetivo</i> · detalhes técnicos em <code>PLANO_DE_ATUALIZACOES.md</code> · tema v1.7.0 · 02/12/2026
+  </footer>
+</div>
+
+<script>
+  const KEY = 'plano-objetivo-v2';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const boxes = [...document.querySelectorAll('ul.tasks input[type=checkbox]')];
+  function update(){
+    const done = boxes.filter(b => b.checked).length;
+    const pct = Math.round(done / boxes.length * 100);
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('barLabel').textContent = pct + '% concluído (' + done + ' de ' + boxes.length + ' tarefas)';
+    boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked));
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => { saved[b.id] = b.checked; localStorage.setItem(KEY, JSON.stringify(saved)); update(); });
+  });
+  update();
+  document.querySelectorAll('.copy-msg').forEach(btn => btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById(btn.dataset.target).textContent);
+    btn.textContent = 'Copiado!'; setTimeout(() => btn.textContent = 'Copiar mensagem', 1500);
+  }));
+  document.querySelectorAll('.copy:not(.copy-msg)').forEach(btn => btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.parentElement.querySelector('p').textContent.trim());
+    btn.textContent = 'copiado!'; setTimeout(() => btn.textContent = 'copiar', 1500);
+  }));
+</script>
+</body>
+</html>

@@ -37,7 +37,33 @@ function objetivo_customizer_definitions() {
 			'title'  => __( 'Cabeçalho', 'objetivo' ),
 			'fields' => array(
 				'financeiro_url'      => array( 'label' => __( 'Link "Financeiro" (deixe em branco para ocultar o botão)', 'objetivo' ), 'type' => 'url', 'default' => '' ),
-				'area_restrita_url'   => array( 'label' => __( 'Link "Área Restrita" (deixe em branco para ocultar o botão)', 'objetivo' ), 'type' => 'url', 'default' => '' ),
+				'area_restrita_url'   => array( 'label' => __( 'Link "Área do Aluno" (deixe em branco para ocultar o botão)', 'objetivo' ), 'type' => 'url', 'default' => '' ),
+				// Itens do menu principal escondidos temporariamente (guia de
+				// ajustes de nov/2026). Só esconde na tela - os itens e as
+				// páginas continuam existindo. Apague o texto para reexibir.
+				'menu_ocultos'        => array( 'label' => __( 'Itens do menu principal ocultos temporariamente (nomes exatos, separados por vírgula; apague para voltar a exibir)', 'objetivo' ), 'type' => 'text', 'default' => 'Exame de bolsas, Sobre, Shop' ),
+			),
+		),
+		// Página de escolha (hub) + landing pages - ver inc/conheca.php.
+		// Textos padrão PROVISÓRIOS: substituir pelos textos aprovados.
+		'conheca'      => array(
+			'title'  => __( 'Conheça o Objetivo (página de escolha e landing pages)', 'objetivo' ),
+			'fields' => array(
+				'hub_title'    => array( 'label' => __( 'Página de escolha - título acima das opções (opcional)', 'objetivo' ), 'type' => 'text', 'default' => 'Conheça o <em>Objetivo</em>' ),
+				'jr_title'     => array( 'label' => __( 'Objetivo Jr. - nome', 'objetivo' ), 'type' => 'text', 'default' => 'Objetivo Jr.' ),
+				'jr_desc'      => array( 'label' => __( 'Objetivo Jr. - descrição breve', 'objetivo' ), 'type' => 'textarea', 'default' => 'Da Educação Infantil ao 5º ano: um ambiente acolhedor, em que a criança aprende com alegria, ganha autonomia e constrói as bases para toda a vida escolar.' ),
+				'jr_btn'       => array( 'label' => __( 'Objetivo Jr. - texto do botão', 'objetivo' ), 'type' => 'text', 'default' => 'Conhecer o Objetivo Jr.' ),
+				'jr_image'     => array( 'label' => __( 'Objetivo Jr. - imagem de fundo da página de escolha (crianças; não usar em outro lugar do site)', 'objetivo' ), 'type' => 'image', 'default' => '' ),
+				'jr_lp_image'  => array( 'label' => __( 'Objetivo Jr. - imagem do topo da landing page', 'objetivo' ), 'type' => 'image', 'default' => '' ),
+				'jr_lp_intro'  => array( 'label' => __( 'Objetivo Jr. - texto de abertura da landing page', 'objetivo' ), 'type' => 'textarea', 'default' => 'No Objetivo Jr., cada fase da infância é respeitada. Unimos o material didático do Sistema de Ensino Objetivo a um acompanhamento próximo das famílias, para que a criança aprenda com segurança, curiosidade e prazer.' ),
+				'jr_instagram' => array( 'label' => __( 'Objetivo Jr. - Instagram', 'objetivo' ), 'type' => 'url', 'default' => 'https://www.instagram.com/objetivojrsaocarlos/' ),
+				'sc_title'     => array( 'label' => __( 'Objetivo São Carlos - nome', 'objetivo' ), 'type' => 'text', 'default' => 'Objetivo São Carlos' ),
+				'sc_desc'      => array( 'label' => __( 'Objetivo São Carlos - descrição breve', 'objetivo' ), 'type' => 'textarea', 'default' => 'Do 6º ano ao pré-vestibular: ensino forte, acompanhamento de perto e a tradição de aprovações do Objetivo para preparar o aluno para o ENEM, os vestibulares e o futuro.' ),
+				'sc_btn'       => array( 'label' => __( 'Objetivo São Carlos - texto do botão', 'objetivo' ), 'type' => 'text', 'default' => 'Conhecer o Objetivo São Carlos' ),
+				'sc_image'     => array( 'label' => __( 'Objetivo São Carlos - imagem de fundo da página de escolha (adolescentes/jovens; não usar em outro lugar do site)', 'objetivo' ), 'type' => 'image', 'default' => '' ),
+				'sc_lp_image'  => array( 'label' => __( 'Objetivo São Carlos - imagem do topo da landing page', 'objetivo' ), 'type' => 'image', 'default' => '' ),
+				'sc_lp_intro'  => array( 'label' => __( 'Objetivo São Carlos - texto de abertura da landing page', 'objetivo' ), 'type' => 'textarea', 'default' => 'Do Ensino Fundamental II ao pré-vestibular, o aluno conta com o material e a metodologia do Sistema de Ensino Objetivo, professores dedicados e uma preparação consistente para o ENEM e os principais vestibulares do país.' ),
+				'sc_instagram' => array( 'label' => __( 'Objetivo São Carlos - Instagram (em branco = usa o Instagram do rodapé)', 'objetivo' ), 'type' => 'url', 'default' => '' ),
 			),
 		),
 		'stats'        => array(
@@ -125,6 +151,7 @@ function objetivo_customizer_definitions() {
 		'sec_timeline'  => array(
 			'title'  => __( 'Seção: Nossa História (Timeline)', 'objetivo' ),
 			'fields' => array(
+				'show_home' => array( 'label' => __( 'Exibir a linha do tempo na página inicial (desativada temporariamente a pedido do cliente)', 'objetivo' ), 'type' => 'checkbox', 'default' => false ),
 				'label'    => array( 'label' => __( 'Rótulo pequeno', 'objetivo' ), 'type' => 'text', 'default' => 'Nossa Trajetória' ),
 				'title'    => array( 'label' => __( 'Título', 'objetivo' ), 'type' => 'text', 'default' => 'Nossa <em>História</em>' ),
 				'desc'     => array( 'label' => __( 'Descrição', 'objetivo' ), 'type' => 'textarea', 'default' => 'Conheça a história de excelência e tradição do Objetivo em São Carlos.' ),

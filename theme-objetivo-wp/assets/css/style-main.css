@@ -69,7 +69,7 @@ section { padding: 5.5rem 0; }
    no fundo). Especificidade `.topbar a.btn-*` para vencer ".topbar a". */
 .topbar a.btn-area-restrita {
   background: var(--blue); color: var(--white) !important; padding: .35rem 1rem; border-radius: var(--r-full);
-  font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  font-size: .78rem; font-weight: 700; letter-spacing: .02em; text-transform: none;
   box-shadow: 0 2px 8px rgba(0,0,0,.2);
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease) !important;
 }
@@ -703,3 +703,140 @@ ul.products {
   .unidades-prev { left: -.4rem; }
   .unidades-next { right: -.4rem; }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   AJUSTES NOV/2026 (Guia visual de ajustes do site do Objetivo)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Unidades da home agrupadas por segmento (item 3) ─────────────── */
+.unidades-grupos { background: var(--light); }
+.unidades-grupos-grid { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 1.2rem; align-items: start; }
+.unidades-grupo { background: var(--white); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.unidades-grupo-head { padding: 1.1rem 1.3rem; color: var(--white); background: linear-gradient(135deg, var(--navy), var(--blue)); }
+.unidades-grupo--jr .unidades-grupo-head { background: linear-gradient(135deg, #e67e22, var(--gold)); }
+.unidades-grupo--curso .unidades-grupo-head { background: linear-gradient(135deg, var(--navy), #0a1830); }
+.unidades-grupo-head h3 { font-size: 1.15rem; font-weight: 800; margin: 0 0 .2rem; color: var(--white); }
+.unidades-grupo-head p { font-size: .8rem; opacity: .9; margin: 0; }
+.unidades-grupo-list { padding: 1rem; display: grid; gap: .8rem; }
+.unidades-grupos .unidade-card,
+.conheca-lp-unidades .unidade-card { flex: none; scroll-snap-align: none; }
+.unidades-grupo .unidade-card h4,
+.conheca-lp-unidades .unidade-card h4 { font-size: .92rem; font-weight: 800; color: var(--navy); line-height: 1.3; margin: 0; }
+.unidades-grupo .unidade-card-links,
+.conheca-lp-unidades .unidade-card-links { justify-content: center; padding-top: .5rem; }
+.unidade-card-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: var(--gold); color: var(--navy); font-weight: 800; font-size: .76rem; padding: .55rem 1.3rem; border-radius: var(--r-full); text-decoration: none; transition: background var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.unidade-card-btn:hover { background: #f5b030; transform: translateY(-1px); color: var(--navy); }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .unidades-grupos-grid { grid-template-columns: 1fr 1fr; }
+  .unidades-grupo--jr { grid-column: 1 / -1; }
+  .unidades-grupo--jr .unidades-grupo-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .unidades-grupos-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Página Unidades: só "Agendar visita", centralizado (item 4) ──── */
+/* O botão "Informações" é removido no HTML por
+   objetivo_remove_unidades_info_button() (inc/ajustes-2026-11.php);
+   a regra abaixo é só uma garantia caso o HTML venha de outra fonte. */
+.unit-card-actions a.btn-outline[href*="share.google"],
+.unit-card-actions a.btn-outline[href*="google."] { display: none !important; }
+.obj-unidades .unit-card-actions,
+.unit-card-actions { justify-content: center !important; }
+.obj-unidades .unit-card-actions a,
+.unit-card-actions a { flex: 0 1 auto !important; min-width: 60%; justify-content: center; text-align: center; }
+
+/* ── Conheça o Objetivo: página de escolha (item 2) ────────────────── */
+.is-conheca-hub .page-hero { display: none; }
+.conheca-hub { position: relative; display: flex; padding: 0 !important; min-height: calc(100vh - 140px); min-height: calc(100svh - 140px); overflow: hidden; background: var(--navy); isolation: isolate; }
+.conheca-hub-title { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 5; white-space: nowrap; background: rgba(13,35,70,.82); padding: .45rem 1.4rem; border-radius: var(--r-full); backdrop-filter: blur(4px); text-align: center; color: var(--white); font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: .02em; text-shadow: 0 2px 12px rgba(0,0,0,.35); pointer-events: none; margin: 0; }
+.conheca-hub-title em { color: var(--gold); font-style: normal; }
+.conheca-side { position: relative; flex: 1 1 50%; display: flex; align-items: center; text-decoration: none; color: var(--white); overflow: hidden; transition: flex-grow .5s var(--ease); }
+.conheca-side:hover { flex-grow: 1.18; }
+.conheca-side-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .8s var(--ease); z-index: -1; }
+.conheca-side:hover .conheca-side-bg { transform: scale(1.05); }
+.conheca-side-bg::after { content: ""; position: absolute; inset: 0; }
+/* Divisão diagonal marcante: cada lado é cortado em diagonal e o
+   esquerdo invade o direito (como na referência "What we do / Latest work"). */
+.conheca-side--jr { clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); margin-right: -9%; z-index: 2; }
+.conheca-side--sc { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); margin-left: -9%; z-index: 1; justify-content: flex-end; text-align: right; }
+.conheca-side--jr .conheca-side-bg { background-color: #e67e22; background-image: linear-gradient(135deg, #f39c12, #d35400); }
+.conheca-side--sc .conheca-side-bg { background-color: var(--navy); background-image: linear-gradient(135deg, var(--blue), var(--navy)); }
+.conheca-side--jr.has-image .conheca-side-bg::after { background: linear-gradient(90deg, rgba(211,84,0,.85), rgba(243,156,18,.35)); }
+.conheca-side--sc.has-image .conheca-side-bg::after { background: linear-gradient(270deg, rgba(13,35,70,.9), rgba(26,79,172,.4)); }
+.conheca-side-inner { position: relative; max-width: 460px; padding: 3rem clamp(1.5rem, 6vw, 5.5rem); display: flex; flex-direction: column; gap: .8rem; }
+.conheca-side--sc .conheca-side-inner { align-items: flex-end; }
+.conheca-side-etapas { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.conheca-side-title { font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 900; line-height: 1.02; text-shadow: 0 3px 18px rgba(0,0,0,.25); }
+.conheca-side-desc { font-size: .98rem; line-height: 1.6; opacity: .95; }
+.conheca-side-btn { align-self: flex-start; margin-top: .6rem; background: var(--white); color: var(--navy); font-weight: 800; font-size: .85rem; padding: .8rem 1.5rem; border-radius: var(--r-full); box-shadow: var(--shadow-md); transition: background var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.conheca-side--sc .conheca-side-btn { align-self: flex-end; background: var(--gold); }
+.conheca-side:hover .conheca-side-btn { transform: translateY(-2px); }
+.conheca-side:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; }
+@media (max-width: 760px) {
+  .conheca-hub { flex-direction: column; min-height: auto; }
+  .conheca-hub-title { position: static; transform: none; white-space: normal; border-radius: 0; padding: 1.2rem 1rem; background: var(--navy); }
+  .conheca-side { min-height: 62vh; flex: none; }
+  .conheca-side:hover { flex-grow: 0; }
+  .conheca-side--jr { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); margin: 0 0 -9vh; }
+  .conheca-side--sc { clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); margin: 0; padding-top: 9vh; justify-content: flex-start; text-align: left; }
+  .conheca-side--sc .conheca-side-inner { align-items: flex-start; }
+  .conheca-side--sc .conheca-side-btn { align-self: flex-start; }
+}
+
+/* ── Landing pages Objetivo Jr. / São Carlos ───────────────────────── */
+.conheca-btn { display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.7rem; border-radius: var(--r-full); font-weight: 800; font-size: .88rem; text-decoration: none; transition: background var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.conheca-btn:hover { transform: translateY(-2px); }
+.conheca-btn--gold { background: var(--gold); color: var(--navy); box-shadow: var(--shadow-gold); }
+.conheca-btn--gold:hover { background: #f5b030; color: var(--navy); }
+.conheca-btn--ghost { border: 2px solid rgba(255,255,255,.7); color: var(--white); }
+.conheca-btn--ghost:hover { border-color: var(--white); background: rgba(255,255,255,.12); color: var(--white); }
+.conheca-lp-hero { position: relative; color: var(--white); padding: clamp(4rem, 10vw, 7.5rem) 0 !important; overflow: hidden; isolation: isolate; }
+.conheca-lp-hero-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; }
+.conheca-lp--jr .conheca-lp-hero-bg { background-color: #d35400; background-image: linear-gradient(120deg, #d35400, #f39c12); }
+.conheca-lp--sc .conheca-lp-hero-bg { background-color: var(--navy); background-image: linear-gradient(120deg, var(--navy), var(--blue)); }
+.conheca-lp-hero.has-image .conheca-lp-hero-bg::after { content: ""; position: absolute; inset: 0; }
+.conheca-lp--jr .conheca-lp-hero.has-image .conheca-lp-hero-bg::after { background: linear-gradient(90deg, rgba(211,84,0,.92) 0%, rgba(211,84,0,.55) 55%, rgba(0,0,0,0) 100%); }
+.conheca-lp--sc .conheca-lp-hero.has-image .conheca-lp-hero-bg::after { background: linear-gradient(90deg, rgba(13,35,70,.95) 0%, rgba(13,35,70,.6) 55%, rgba(0,0,0,0) 100%); }
+.conheca-lp-hero-inner { max-width: 1200px; }
+.conheca-lp-hero-inner > * { max-width: 620px; }
+.conheca-lp-etapas { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin: 0 0 .6rem; }
+.conheca-lp-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.05; margin: 0 0 1rem; color: var(--white); }
+.conheca-lp-intro { font-size: 1.05rem; line-height: 1.7; opacity: .95; margin: 0 0 1.8rem; }
+.conheca-lp-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.conheca-lp-segmentos, .conheca-lp-unidades { padding: 4.5rem 0; }
+.conheca-lp-unidades { background: var(--light); }
+.conheca-lp-seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto; }
+.conheca-lp-seg { display: flex; flex-direction: column; gap: .3rem; background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: var(--r-md); padding: 1.3rem 1.4rem; text-decoration: none; color: var(--text); box-shadow: var(--shadow-xs); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.conheca-lp--jr .conheca-lp-seg { border-top-color: #e67e22; }
+a.conheca-lp-seg:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.conheca-lp-seg strong { color: var(--navy); font-size: 1.05rem; }
+.conheca-lp-seg span { color: var(--muted); font-size: .88rem; }
+.conheca-lp-seg em { font-style: normal; color: var(--blue); font-weight: 700; font-size: .82rem; margin-top: .4rem; }
+.conheca-lp-content { padding: 3rem 0; }
+.conheca-lp-unid-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1000px; margin: 0 auto; padding: 0; }
+.conheca-lp-insta { padding: 3.5rem 0; text-align: center; color: var(--white); background: linear-gradient(120deg, #833ab4, #e1306c 55%, #f77737); }
+.conheca-lp-insta h2 { color: var(--white); font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 1.2rem; }
+
+/* ── Bloco "texto + imagem lado a lado" (item 5) ───────────────────── */
+/* Uso no editor (bloco HTML personalizado):
+   <div class="obj-midia">
+     <div class="obj-midia-img"><img src="..." alt="..."></div>
+     <div class="obj-midia-texto"><h3>Título</h3><p>Texto…</p></div>
+   </div>
+   Adicione a classe "obj-midia--invertido" para a imagem ir à direita.
+   O bloco nativo "Mídia e texto" do WordPress também funciona (só ganha
+   cantos arredondados). Banner entre seções: <div class="obj-banner"><img …></div> */
+.obj-midia { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin: 3rem 0; }
+.obj-midia--invertido .obj-midia-img { order: 2; }
+.obj-midia-img img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-md); display: block; }
+.obj-midia-texto h2, .obj-midia-texto h3 { color: var(--navy); margin-top: 0; }
+.page-content .wp-block-media-text { margin: 3rem 0; }
+.page-content .wp-block-media-text__media img { border-radius: var(--r-lg); }
+.obj-banner { margin: 3rem 0; }
+.obj-banner img { width: 100%; height: clamp(180px, 28vw, 340px); object-fit: cover; border-radius: var(--r-lg); display: block; }
+@media (max-width: 760px) {
+  .obj-midia { grid-template-columns: 1fr; }
+  .obj-midia--invertido .obj-midia-img { order: 0; }
+}
+.conheca-lp-segmentos .section-label, .conheca-lp-unidades .section-label { display: flex; justify-content: center; }

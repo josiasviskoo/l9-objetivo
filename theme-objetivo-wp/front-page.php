@@ -19,7 +19,11 @@ get_header();
 	get_template_part( 'template-parts/front/teste-vocacional' );
 	get_template_part( 'template-parts/front/noticias' );
 	get_template_part( 'template-parts/front/segmentos' );
-	get_template_part( 'template-parts/front/timeline' );
+	// Linha do tempo desativada temporariamente (guia de ajustes nov/2026) -
+	// religar em Personalizar → Seção: Nossa História → "Exibir…".
+	if ( objetivo_opt( 'sec_timeline', 'show_home' ) ) {
+		get_template_part( 'template-parts/front/timeline' );
+	}
 	get_template_part( 'template-parts/front/blog' );
 	?>
 </main>
